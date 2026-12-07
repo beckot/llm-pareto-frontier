@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LLM Pareto frontier</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="charts.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>LLM Pareto frontier</h1>
+      <p>Compare model capability against API cost and output speed.</p>
+      <p id="status" role="status">Loading the weekly snapshot…</p>
+    </header>
+    <div id="dashboard" hidden>
+      <div class="history">
+        <label for="comparison">Compare with</label>
+        <select id="comparison"></select>
+        <span class="legend"><i></i> Current frontier <i class="past"></i> Earlier frontier</span>
+      </div>
+      <section aria-labelledby="cost-heading">
+        <h2 id="cost-heading">Quality vs. cost</h2>
+        <p>Lower cost is better. USD for 1,000 input and 1,000 output tokens at listed OpenRouter rates.</p>
+        <div class="chart" id="cost-chart"></div>
+        <details><summary>Cost frontier models</summary><ul id="cost-list"></ul></details>
+      </section>
+      <section aria-labelledby="speed-heading">
+        <h2 id="speed-heading">Quality vs. speed</h2>
+        <p>Higher speed is better. Seven-day median of short OpenRouter probes, capped at 20 output tokens.</p>
+        <div class="chart" id="speed-chart"></div>
+        <details><summary>Speed frontier models</summary><ul id="speed-list"></ul></details>
+      </section>
+      <footer>
+        <p id="coverage"></p>
+        <p>A frontier model has no observed alternative that improves one axis without giving up ground on the other.</p>
+        <p>Source credits:
+          <a href="https://epoch.ai/eci">Epoch AI and the ECI authors</a>
+          (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>),
+          <a href="https://github.com/anomalyco/models.dev">Models.dev contributors</a> (<a href="models-dev-license.txt">MIT</a>), and
+          <a href="https://github.com/Jwrede/llm-bench-data">Jwrede’s LLM Bench Data</a>
+          (<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>).
+          Prices are converted to a fixed workload and probe speeds are aggregated weekly.
+        </p>
+      </footer>
+    </div>
+  </main>
+</body>
+</html>

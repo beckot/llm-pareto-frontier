@@ -1,0 +1,950 @@
+{
+  "version": 1,
+  "retrievedAt": "2026-12-07T08:30:13.203Z",
+  "speedWindow": [
+    "2026-11-30",
+    "2026-12-06"
+  ],
+  "current": {
+    "week": "2026-12-07",
+    "points": [
+      {
+        "id": "anthropic/claude-fable-5",
+        "name": "Claude Fable 5",
+        "quality": 163.93,
+        "cost": 0.06,
+        "speed": null,
+        "probes": 0
+      },
+      {
+        "id": "anthropic/claude-fable-5.1",
+        "name": "Claude Fable 5.1",
+        "quality": 166.71,
+        "cost": 0.06,
+        "speed": null,
+        "probes": 0
+      },
+      {
+        "id": "anthropic/claude-fable-5.2",
+        "name": "Claude Fable 5.2",
+        "quality": 172.87,
+        "cost": 0.048,
+        "speed": null,
+        "probes": 0
+      },
+      {
+        "id": "anthropic/claude-haiku-4.5",
+        "name": "Claude Haiku 4.5",
+        "quality": 142.68,
+        "cost": 0.006,
+        "speed": null,
+        "probes": 0
+      },
+      {
+        "id": "anthropic/claude-haiku-5.5",
+        "name": "Claude Haiku 5.5",
+        "quality": 160.08,
+        "cost": 0.0006,
+        "speed": 248.5,
+        "probes": 110
+      },
+      {
+        "id": "anthropic/claude-opus-4.1",
+        "name": "Claude Opus 4.1",
+        "quality": 144.7,
+        "cost": 0.09,
+        "speed": null,
+        "probes": 0
+      },
+      {
+        "id": "anthropic/claude-opus-4.5",
+        "name": "Claude Opus 4.5",
+        "quality": 151.7,
+        "cost": 0.03,
+        "speed": null,
+        "probes": 0
+      },
+      {
+        "id": "anthropic/claude-opus-4.6",
+        "name": "Claude Opus 4.6",
+        "quality": 156.21,
+        "cost": 0.03,
+        "speed": null,
+        "probes": 0
+      },
+      {
+        "id": "anthropic/claude-opus-4.7",
+        "name": "Claude Opus 4.7",
+        "quality": 157.34,
+        "cost": 0.03,
+        "speed": null,
+        "probes": 0
+      },
+      {
+        "id": "anthropic/claude-opus-4.8",
+        "name": "Claude Opus 4.8",
+        "quality": 159.71,
+        "cost": 0.03,
+        "speed": null,
+        "probes": 0
+      },
+      {
+        "id": "anthropic/claude-opus-5",
+        "name": "Claude Opus 5",
+        "quality": 164.41,
+        "cost": 0.03,
+        "speed": null,
+        "probes": 0
+      },
+      {
+        "id": "anthropic/claude-opus-5.5",
+        "name": "Claude Opus 5.5",
+        "quality": 168.27,
+        "cost": 0.024,
+        "speed": 100.3,
+        "probes": 110
+      },
+      {
+        "id": "anthropic/claude-sonnet-4.5",
+        "name": "Claude Sonnet 4.5",
+        "quality": 147.53,
+        "cost": 0.018,
+        "speed": null,
+        "probes": 0
+      },
+      {
+        "id": "anthropic/claude-sonnet-4.6",
+        "name": "Claude Sonnet 4.6",
+        "quality": 152.74,
+        "cost": 0.018,
+        "speed": null,
+        "probes": 0
+      },
+      {
+        "id": "anthropic/claude-sonnet-5",
+        "name": "Claude Sonnet 5",
+        "quality": 156.75,
+        "cost": 0.012,
+        "speed": null,
+        "probes": 0
+      },
+      {
+        "id": "anthropic/claude-sonnet-5.5",
+        "name": "Claude Sonnet 5.5",
+        "quality": 166.15,
+        "cost": 0.012,
+        "speed": 116.8,
+        "probes": 131
+      },
+      {
+        "id": "deepseek/deepseek-v3.2",
+        "name": "DeepSeek-V3.2",
+        "quality": 146.21,
+        "cost": 0.0007,
+        "speed": null,
+        "probes": 0
+      },
+      {
+        "id": "deepseek/deepseek-v3.2-exp",
+        "name": "DeepSeek-V3.2-Exp",
+        "quality": 144.4,
+        "cost": 0.00068,
+        "speed": null,
+        "probes": 0
+      },
+      {
+        "id": "deepseek/deepseek-v4-flash",
+        "name": "DeepSeek-V4-Flash",
+        "quality": 146.87,
+        "cost": 0.00027,
+        "speed": null,
+        "probes": 0
+      },
+      {
+        "id": "deepseek/deepseek-v4-flash-0731",
+        "name": "DeepSeek V4 Flash 0731",
+        "quality": 154.34,
+        "cost": 0.00024,
+        "speed": 43,
+        "probes": 168
+      },
+      {
+        "id": "deepseek/deepseek-v4-pro",
+        "name": "DeepSeek-V4-Pro",
+        "quality": 150.15,
+        "cost": 0.0023969,
+        "speed": null,
+        "probes": 0
+      },
+      {
+        "id": "deepseek/deepseek-v4-pro-0813",
+        "name": "DeepSeek V4 Pro 0813",
+        "quality": 155.85,
+        "cost": 0.0047,
+        "speed": null,
+        "probes": 0
+      },
+      {
+        "id": "deepseek/deepseek-v4.1-flash",
+        "name": "DeepSeek V4.1 Flash",
+        "quality": 156.86,
+        "cost": 0.0005303,
+        "speed": 40.7,
+        "probes": 168
+      },
+      {
+        "id": "deepseek/deepseek-v4.1-flash-1017",
+        "name": "DeepSeek V4.1 Flash 1017",
+        "quality": 159.23,
+        "cost": 0.00022,
+        "speed": 39.6,
+        "probes": 131
+      },
+      {
+        "id": "google/gemini-3.1-flash-lite",
+        "name": "Gemini 3.1 Flash-Lite",
+        "quality": 145.01,
+        "cost": 0.00175,
+        "speed": null,
+        "probes": 0
+      },
+      {
+        "id": "google/gemini-3.5-flash",
+        "name": "Gemini 3.5 Flash",
+        "quality": 155.32,
+        "cost": 0.0105,
+        "speed": null,
+        "probes": 0
+      },
+      {
+        "id": "google/gemini-3.5-flash-lite",
+        "name": "Gemini 3.5 Flash-Lite",
+        "quality": 145.58,
+        "cost": 0.0028,
+        "speed": null,
+        "probes": 0
+      },
+      {
+        "id": "google/gemini-3.6-flash",
+        "name": "Gemini 3.6 Flash",
+        "quality": 155.14,
+        "cost": 0.0045,
+        "speed": null,
+        "probes": 0
+      },
+      {
+        "id": "google/gemini-3.7-flash",
+        "name": "Gemini 3.7 Flash",
+        "quality": 158.21,
+        "cost": 0.0045,
+        "speed": null,
+        "probes": 0
+      },
+      {
+        "id": "google/gemini-3.8-flash",
+        "name": "Gemini 3.8 Flash",
+        "quality": 158.6,
+        "cost": 0.0045,
+        "speed": 9.2,
+        "probes": 131
+      },
+      {
+        "id": "google/gemini-4-argon",
+        "name": "Gemini 4 Argon",
+        "quality": 166.28,
+        "cost": 0.024,
+        "speed": null,
+        "probes": 0
+      },
+      {
+        "id": "google/gemini-4-carbon",
+        "name": "Gemini 4 Carbon",
+        "quality": 168.89,
+        "cost": 0.024,
+        "speed": 76,
+        "probes": 131
+      },
+      {
+        "id": "google/gemini-4-hydrogen",
+        "name": "Gemini 4 Hydrogen",
+        "quality": 166.29,
+        "cost": 0.009,
+        "speed": null,
+        "probes": 0
+      },
+      {
+        "id": "google/gemini-4-neon",
+        "name": "Gemini 4 Neon",
+        "quality": 171.58,
+        "cost": 0.018,
+        "speed": 7.3,
+        "probes": 131
+      },
+      {
+        "id": "google/gemma-4-31b-it",
+        "name": "Gemma 4 31B IT",
+        "quality": 144.09,
+        "cost": 0.0006,
+        "speed": null,
+        "probes": 0
+      },
+      {
+        "id": "meta-llama/llama-4-maverick",
+        "name": "Llama 4 Maverick",
+        "quality": 132.2,
+        "cost": 0.00135,
+        "speed": null,
+        "probes": 0
+      },
+      {
+        "id": "meta-llama/llama-4-scout",
+        "name": "Llama 4 Scout",
+        "quality": 127.71,
+        "cost": 0.0004,
+        "speed": null,
+        "probes": 0
+      },
+      {
+        "id": "meta/muse-ember",
+        "name": "Muse Ember",
+        "quality": 158.14,
+        "cost": 0.0006,
+        "speed": null,
+        "probes": 0
+      },
+      {
+        "id": "meta/muse-spark-1.1",
+        "name": "Muse Spark 1.1",
+        "quality": 154.8,
+        "cost": 0.0055,
+        "speed": null,
+        "probes": 0
+      },
+      {
+        "id": "meta/muse-spark-1.2",
+        "name": "Muse Spark 1.2",
+        "quality": 154.84,
+        "cost": 0.0055,
+        "speed": null,
+        "probes": 0
+      },
+      {
+        "id": "meta/muse-spark-1.3",
+        "name": "Muse Spark 1.3",
+        "quality": 158.05,
+        "cost": 0.0055,
+        "speed": null,
+        "probes": 0
+      },
+      {
+        "id": "meta/muse-spark-open",
+        "name": "Muse Spark Open",
+        "quality": 155.42,
+        "cost": 0.0055,
+        "speed": null,
+        "probes": 0
+      },
+      {
+        "id": "meta/muse-wonder",
+        "name": "Muse Wonder",
+        "quality": 161.66,
+        "cost": 0.024,
+        "speed": null,
+        "probes": 0
+      },
+      {
+        "id": "microsoft/phi-4",
+        "name": "Phi-4",
+        "quality": 129.29,
+        "cost": 0.00021,
+        "speed": null,
+        "probes": 0
+      },
+      {
+        "id": "minimax/minimax-m3",
+        "name": "MiniMax-M3",
+        "quality": 147.81,
+        "cost": 0.0015,
+        "speed": null,
+        "probes": 0
+      },
+      {
+        "id": "mistralai/mistral-nemo",
+        "name": "Mistral NeMo",
+        "quality": 114.01,
+        "cost": 0.000059,
+        "speed": null,
+        "probes": 0
+      },
+      {
+        "id": "moonshotai/kimi-k2.5",
+        "name": "Kimi K2.5",
+        "quality": 148.77,
+        "cost": 0.003,
+        "speed": null,
+        "probes": 0
+      },
+      {
+        "id": "moonshotai/kimi-k2.6",
+        "name": "Kimi K2.6",
+        "quality": 151.72,
+        "cost": 0.00495,
+        "speed": null,
+        "probes": 0
+      },
+      {
+        "id": "moonshotai/kimi-k2.7-code",
+        "name": "Kimi K2.7 Code",
+        "quality": 151.11,
+        "cost": 0.00413,
+        "speed": null,
+        "probes": 0
+      },
+      {
+        "id": "moonshotai/kimi-k3",
+        "name": "Kimi K3",
+        "quality": 158.37,
+        "cost": 0.016092,
+        "speed": null,
+        "probes": 0
+      },
+      {
+        "id": "moonshotai/kimi-k3.1-pro",
+        "name": "Kimi K3.1 Pro",
+        "quality": 160.92,
+        "cost": 0.008353,
+        "speed": null,
+        "probes": 0
+      },
+      {
+        "id": "openai/gpt-4.1",
+        "name": "GPT-4.1",
+        "quality": 136.11,
+        "cost": 0.01,
+        "speed": null,
+        "probes": 0
+      },
+      {
+        "id": "openai/gpt-4.1-mini",
+        "name": "GPT-4.1 mini",
+        "quality": 134.26,
+        "cost": 0.002,
+        "speed": null,
+        "probes": 0
+      },
+      {
+        "id": "openai/gpt-4.1-nano",
+        "name": "GPT-4.1 nano",
+        "quality": 126.85,
+        "cost": 0.0005,
+        "speed": null,
+        "probes": 0
+      },
+      {
+        "id": "openai/gpt-4o-mini",
+        "name": "GPT-4o mini",
+        "quality": 123.89,
+        "cost": 0.00075,
+        "speed": null,
+        "probes": 0
+      },
+      {
+        "id": "openai/gpt-5",
+        "name": "GPT-5",
+        "quality": 150,
+        "cost": 0.01125,
+        "speed": null,
+        "probes": 0
+      },
+      {
+        "id": "openai/gpt-5-mini",
+        "name": "GPT-5 mini",
+        "quality": 146.04,
+        "cost": 0.00225,
+        "speed": null,
+        "probes": 0
+      },
+      {
+        "id": "openai/gpt-5-nano",
+        "name": "GPT-5 nano",
+        "quality": 139.17,
+        "cost": 0.00045,
+        "speed": null,
+        "probes": 0
+      },
+      {
+        "id": "openai/gpt-5-pro",
+        "name": "GPT-5 Pro",
+        "quality": 151.33,
+        "cost": 0.135,
+        "speed": null,
+        "probes": 0
+      },
+      {
+        "id": "openai/gpt-5.1",
+        "name": "GPT-5.1",
+        "quality": 150.91,
+        "cost": 0.01125,
+        "speed": null,
+        "probes": 0
+      },
+      {
+        "id": "openai/gpt-5.2",
+        "name": "GPT-5.2",
+        "quality": 154.46,
+        "cost": 0.01575,
+        "speed": null,
+        "probes": 0
+      },
+      {
+        "id": "openai/gpt-5.2-pro",
+        "name": "GPT-5.2 Pro",
+        "quality": 157.33,
+        "cost": 0.189,
+        "speed": null,
+        "probes": 0
+      },
+      {
+        "id": "openai/gpt-5.4",
+        "name": "GPT-5.4",
+        "quality": 157.77,
+        "cost": 0.0175,
+        "speed": null,
+        "probes": 0
+      },
+      {
+        "id": "openai/gpt-5.4-mini",
+        "name": "GPT-5.4 Mini",
+        "quality": 149.36,
+        "cost": 0.00525,
+        "speed": null,
+        "probes": 0
+      },
+      {
+        "id": "openai/gpt-5.4-nano",
+        "name": "GPT-5.4 Nano",
+        "quality": 146.39,
+        "cost": 0.00145,
+        "speed": null,
+        "probes": 0
+      },
+      {
+        "id": "openai/gpt-5.4-pro",
+        "name": "GPT-5.4 Pro",
+        "quality": 160.19,
+        "cost": 0.21,
+        "speed": null,
+        "probes": 0
+      },
+      {
+        "id": "openai/gpt-5.5",
+        "name": "GPT-5.5",
+        "quality": 160.05,
+        "cost": 0.035,
+        "speed": null,
+        "probes": 0
+      },
+      {
+        "id": "openai/gpt-5.5-pro",
+        "name": "GPT-5.5 Pro",
+        "quality": 162.69,
+        "cost": 0.21,
+        "speed": null,
+        "probes": 0
+      },
+      {
+        "id": "openai/gpt-5.6-luna",
+        "name": "GPT-5.6 Luna",
+        "quality": 156.68,
+        "cost": 0.0014,
+        "speed": null,
+        "probes": 0
+      },
+      {
+        "id": "openai/gpt-5.6-sol",
+        "name": "GPT-5.6 Sol",
+        "quality": 162.79,
+        "cost": 0.035,
+        "speed": null,
+        "probes": 0
+      },
+      {
+        "id": "openai/gpt-5.6-terra",
+        "name": "GPT-5.6 Terra",
+        "quality": 160.62,
+        "cost": 0.014,
+        "speed": null,
+        "probes": 0
+      },
+      {
+        "id": "openai/gpt-6-astra",
+        "name": "GPT-6 Astra",
+        "quality": 168.87,
+        "cost": 0.06,
+        "speed": null,
+        "probes": 0
+      },
+      {
+        "id": "openai/gpt-6-luna",
+        "name": "GPT-6 Luna",
+        "quality": 156.36,
+        "cost": 0.0006,
+        "speed": 245.8,
+        "probes": 104
+      },
+      {
+        "id": "openai/gpt-6-sol",
+        "name": "GPT-6 Sol",
+        "quality": 163.54,
+        "cost": 0.012,
+        "speed": null,
+        "probes": 0
+      },
+      {
+        "id": "openai/gpt-6.1-sol",
+        "name": "GPT-6.1 Sol",
+        "quality": 168.29,
+        "cost": 0.012,
+        "speed": 121.7,
+        "probes": 110
+      },
+      {
+        "id": "openai/gpt-6.1-terra",
+        "name": "GPT-6.1 Terra",
+        "quality": 167.13,
+        "cost": 0.006,
+        "speed": null,
+        "probes": 0
+      },
+      {
+        "id": "openai/gpt-6.2-astra",
+        "name": "GPT-6.2 Astra",
+        "quality": 171.38,
+        "cost": 0.048,
+        "speed": null,
+        "probes": 0
+      },
+      {
+        "id": "openai/gpt-6.2-sol",
+        "name": "GPT-6.2 Sol",
+        "quality": 168.08,
+        "cost": 0.012,
+        "speed": 78.5,
+        "probes": 110
+      },
+      {
+        "id": "openai/gpt-oss-120b",
+        "name": "gpt-oss-120b",
+        "quality": 140.26,
+        "cost": 0.00045,
+        "speed": null,
+        "probes": 0
+      },
+      {
+        "id": "openai/gpt-oss-20b",
+        "name": "gpt-oss-20b",
+        "quality": 134.97,
+        "cost": 0.00016,
+        "speed": null,
+        "probes": 0
+      },
+      {
+        "id": "openai/o3",
+        "name": "o3",
+        "quality": 147.03,
+        "cost": 0.01,
+        "speed": null,
+        "probes": 0
+      },
+      {
+        "id": "openai/o3-pro",
+        "name": "o3-pro",
+        "quality": 147.43,
+        "cost": 0.1,
+        "speed": null,
+        "probes": 0
+      },
+      {
+        "id": "qwen/qwen3-14b",
+        "name": "Qwen3-14B",
+        "quality": 136.13,
+        "cost": 0.00036,
+        "speed": null,
+        "probes": 0
+      },
+      {
+        "id": "qwen/qwen3-30b-a3b",
+        "name": "Qwen3-30B-A3B",
+        "quality": 134.26,
+        "cost": 0.00062,
+        "speed": null,
+        "probes": 0
+      },
+      {
+        "id": "qwen/qwen3-32b",
+        "name": "Qwen3-32B",
+        "quality": 136.87,
+        "cost": 0.00036,
+        "speed": null,
+        "probes": 0
+      },
+      {
+        "id": "qwen/qwen3.5-35b-a3b",
+        "name": "Qwen3.5-35B-A3B",
+        "quality": 143.99,
+        "cost": 0.00114,
+        "speed": null,
+        "probes": 0
+      },
+      {
+        "id": "qwen/qwen3.5-397b-a17b",
+        "name": "Qwen3.5 397B-A17B",
+        "quality": 147.88,
+        "cost": 0.0041,
+        "speed": null,
+        "probes": 0
+      },
+      {
+        "id": "qwen/qwen3.5-9b",
+        "name": "Qwen3.5-9B",
+        "quality": 139.52,
+        "cost": 0.000205,
+        "speed": null,
+        "probes": 0
+      },
+      {
+        "id": "qwen/qwen3.6-27b",
+        "name": "Qwen3.6 27B",
+        "quality": 146.77,
+        "cost": 0.00225,
+        "speed": null,
+        "probes": 0
+      },
+      {
+        "id": "qwen/qwen3.7-max",
+        "name": "Qwen3.7-Max",
+        "quality": 154.39,
+        "cost": 0.0059,
+        "speed": null,
+        "probes": 0
+      },
+      {
+        "id": "qwen/qwen3.7-plus",
+        "name": "Qwen3.7-Plus",
+        "quality": 147.9,
+        "cost": 0.0016,
+        "speed": null,
+        "probes": 0
+      },
+      {
+        "id": "qwen/qwen4-max",
+        "name": "Qwen4-Max",
+        "quality": 159.8,
+        "cost": 0.0057,
+        "speed": null,
+        "probes": 0
+      },
+      {
+        "id": "thinkingmachines/inkling",
+        "name": "Inkling",
+        "quality": 148.35,
+        "cost": 0.00505,
+        "speed": null,
+        "probes": 0
+      },
+      {
+        "id": "thinkingmachines/inkling-2-mini",
+        "name": "Inkling 2 Mini",
+        "quality": 151.67,
+        "cost": 0.0003,
+        "speed": null,
+        "probes": 0
+      },
+      {
+        "id": "thinkingmachines/inkling-small",
+        "name": "Inkling-Small",
+        "quality": 150.72,
+        "cost": 0.00165,
+        "speed": null,
+        "probes": 0
+      },
+      {
+        "id": "x-ai/grok-4.20",
+        "name": "Grok 4.20",
+        "quality": 152.2,
+        "cost": 0.00375,
+        "speed": null,
+        "probes": 0
+      },
+      {
+        "id": "x-ai/grok-4.5",
+        "name": "Grok 4.5",
+        "quality": 154.88,
+        "cost": 0.008,
+        "speed": 164.2,
+        "probes": 167
+      },
+      {
+        "id": "x-ai/grok-4.6",
+        "name": "Grok 4.6",
+        "quality": 157.63,
+        "cost": 0.008,
+        "speed": 2753.2,
+        "probes": 120
+      },
+      {
+        "id": "x-ai/grok-4.7",
+        "name": "Grok 4.7",
+        "quality": 156.21,
+        "cost": 0.008,
+        "speed": 2132.7,
+        "probes": 167
+      },
+      {
+        "id": "z-ai/glm-4.7",
+        "name": "GLM-4.7",
+        "quality": 143.37,
+        "cost": 0.00215,
+        "speed": null,
+        "probes": 0
+      },
+      {
+        "id": "z-ai/glm-5",
+        "name": "GLM-5",
+        "quality": 146.45,
+        "cost": 0.0042,
+        "speed": null,
+        "probes": 0
+      },
+      {
+        "id": "z-ai/glm-5.1",
+        "name": "GLM-5.1",
+        "quality": 150.63,
+        "cost": 0.0058,
+        "speed": null,
+        "probes": 0
+      },
+      {
+        "id": "z-ai/glm-5.2",
+        "name": "GLM-5.2",
+        "quality": 153.02,
+        "cost": 0.005807,
+        "speed": null,
+        "probes": 0
+      },
+      {
+        "id": "z-ai/glm-5.3",
+        "name": "GLM-5.3",
+        "quality": 156.87,
+        "cost": 0.0014697,
+        "speed": null,
+        "probes": 0
+      },
+      {
+        "id": "z-ai/glm-5.3-flash",
+        "name": "GLM-5.3-Flash",
+        "quality": 153.58,
+        "cost": 0.0001171,
+        "speed": null,
+        "probes": 0
+      }
+    ]
+  },
+  "history": [
+    {
+      "week": "2026-12-07",
+      "cost": [
+        {
+          "id": "mistralai/mistral-nemo",
+          "name": "Mistral NeMo",
+          "quality": 114.01,
+          "cost": 0.000059
+        },
+        {
+          "id": "z-ai/glm-5.3-flash",
+          "name": "GLM-5.3-Flash",
+          "quality": 153.58,
+          "cost": 0.0001171
+        },
+        {
+          "id": "deepseek/deepseek-v4.1-flash-1017",
+          "name": "DeepSeek V4.1 Flash 1017",
+          "quality": 159.23,
+          "cost": 0.00022
+        },
+        {
+          "id": "anthropic/claude-haiku-5.5",
+          "name": "Claude Haiku 5.5",
+          "quality": 160.08,
+          "cost": 0.0006
+        },
+        {
+          "id": "openai/gpt-6.1-terra",
+          "name": "GPT-6.1 Terra",
+          "quality": 167.13,
+          "cost": 0.006
+        },
+        {
+          "id": "openai/gpt-6.1-sol",
+          "name": "GPT-6.1 Sol",
+          "quality": 168.29,
+          "cost": 0.012
+        },
+        {
+          "id": "google/gemini-4-neon",
+          "name": "Gemini 4 Neon",
+          "quality": 171.58,
+          "cost": 0.018
+        },
+        {
+          "id": "anthropic/claude-fable-5.2",
+          "name": "Claude Fable 5.2",
+          "quality": 172.87,
+          "cost": 0.048
+        }
+      ],
+      "speed": [
+        {
+          "id": "google/gemini-4-neon",
+          "name": "Gemini 4 Neon",
+          "quality": 171.58,
+          "speed": 7.3
+        },
+        {
+          "id": "google/gemini-4-carbon",
+          "name": "Gemini 4 Carbon",
+          "quality": 168.89,
+          "speed": 76
+        },
+        {
+          "id": "openai/gpt-6.1-sol",
+          "name": "GPT-6.1 Sol",
+          "quality": 168.29,
+          "speed": 121.7
+        },
+        {
+          "id": "anthropic/claude-haiku-5.5",
+          "name": "Claude Haiku 5.5",
+          "quality": 160.08,
+          "speed": 248.5
+        },
+        {
+          "id": "x-ai/grok-4.6",
+          "name": "Grok 4.6",
+          "quality": 157.63,
+          "speed": 2753.2
+        }
+      ],
+      "frontierChanged": null,
+      "coverage": {
+        "quality": 264,
+        "pricedCatalog": 362,
+        "probeRows": 2520,
+        "probedModels": 16,
+        "matched": 105,
+        "cost": 105,
+        "speed": 15
+      }
+    }
+  ]
+}
