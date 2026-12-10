@@ -4,44 +4,105 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>LLM Pareto frontier</title>
+  <script>
+    try {
+      const theme = localStorage.getItem('pareto-theme');
+      if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+    } catch {}
+  </script>
   <link rel="stylesheet" href="style.css">
   <script type="module" src="charts.js"></script>
 </head>
 <body>
   <main>
-    <header>
-      <h1>LLM Pareto frontier</h1>
-      <p>Compare model capability against API cost and output speed.</p>
-      <p id="status" role="status">Loading the weekly snapshot…</p>
-    </header>
-    <div id="dashboard" hidden>
-      <div class="history">
-        <label for="comparison">Compare with</label>
-        <select id="comparison"></select>
-        <span class="legend"><i></i> Current frontier <i class="past"></i> Earlier frontier</span>
+    <header class="page-header">
+      <div>
+        <h1>LLM Pareto frontier</h1>
+        <p>Compare model capability against API cost and output speed.</p>
       </div>
-      <section aria-labelledby="cost-heading">
-        <h2 id="cost-heading">Quality vs. cost</h2>
-        <p>Lower cost is better. USD for 1,000 input and 1,000 output tokens at listed OpenRouter rates.</p>
-        <div class="chart" id="cost-chart"></div>
-        <details><summary>Cost frontier models</summary><ul id="cost-list"></ul></details>
-      </section>
-      <section aria-labelledby="speed-heading">
-        <h2 id="speed-heading">Quality vs. speed</h2>
-        <p>Higher speed is better. Seven-day median of short OpenRouter probes, capped at 20 output tokens.</p>
-        <div class="chart" id="speed-chart"></div>
-        <details><summary>Speed frontier models</summary><ul id="speed-list"></ul></details>
+      <label class="theme">Theme
+        <select id="theme">
+          <option value="system">System</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+      </label>
+    </header>
+    <p id="status" role="status">Loading the weekly snapshot…</p>
+    <div id="dashboard" hidden>
+      <section class="comparison" aria-labelledby="metric-heading">
+        <div class="toolbar">
+          <div class="segments" role="group" aria-label="Comparison metric">
+            <button type="button" data-metric="cost" aria-pressed="true">Cost</button>
+            <button type="button" data-metric="speed" aria-pressed="false">Speed</button>
+          </div>
+          <div class="segments" role="group" aria-label="Display mode">
+            <button type="button" data-view="list" aria-pressed="false">List</button>
+            <button type="button" data-view="chart" aria-pressed="true">Chart</button>
+          </div>
+        </div>
+        <div class="comparison-body">
+          <h2 id="metric-heading">Quality vs. cost</h2>
+          <p id="metric-note" class="metric-note"></p>
+
+          <div id="list-view">
+            <div class="list-controls">
+              <label for="scope">Show</label>
+              <select id="scope">
+                <option value="frontier">Pareto frontier</option>
+                <option value="all">All measured models</option>
+              </select>
+            </div>
+            <table id="model-table">
+              <caption class="sr-only"></caption>
+              <thead>
+                <tr>
+                  <th scope="col">Model</th>
+                  <th scope="col"><button type="button" data-sort="quality">ECI <span aria-hidden="true"></span></button></th>
+                  <th scope="col"><button type="button" data-sort="metric"><span id="sort-metric"></span> <span aria-hidden="true"></span></button></th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+            <details id="past-list" hidden>
+              <summary></summary>
+              <table>
+                <caption class="sr-only"></caption>
+                <thead><tr><th scope="col">Model</th><th scope="col">ECI</th><th scope="col" id="past-metric"></th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </details>
+          </div>
+
+          <div id="chart-view" hidden>
+            <div class="legend" aria-label="Chart legend">
+              <span><i class="legend-dot"></i> Measured models</span>
+              <span><i class="legend-line"></i> Current frontier</span>
+              <span id="past-legend" hidden><i class="legend-line past"></i> Earlier frontier</span>
+            </div>
+            <div class="chart" id="chart"></div>
+            <div id="chart-detail" class="chart-detail" aria-live="polite">
+              <strong>Inspect a model</strong>
+              <span>Tap a point or hover over it to see its values. Click or tap again to clear a selection.</span>
+            </div>
+          </div>
+
+          <div class="history">
+            <label for="comparison">Compare with</label>
+            <select id="comparison"></select>
+            <span id="history-note"></span>
+          </div>
+        </div>
       </section>
       <footer>
         <p id="coverage"></p>
-        <p>A frontier model has no observed alternative that improves one axis without giving up ground on the other.</p>
-        <p>Source credits:
+        <p>A frontier model has no observed alternative that improves one axis without giving up ground on the other. Quality is measured by the Epoch Capabilities Index (ECI).</p>
+        <p>Sources:
           <a href="https://epoch.ai/eci">Epoch AI and the ECI authors</a>
           (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>),
           <a href="https://github.com/anomalyco/models.dev">Models.dev contributors</a> (<a href="models-dev-license.txt">MIT</a>), and
           <a href="https://github.com/Jwrede/llm-bench-data">Jwrede’s LLM Bench Data</a>
           (<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>).
-          Prices are converted to a fixed workload and probe speeds are aggregated weekly.
         </p>
       </footer>
     </div>
