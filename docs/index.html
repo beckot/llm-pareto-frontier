@@ -10,8 +10,8 @@
       if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
     } catch {}
   </script>
-  <link rel="stylesheet" href="style.css?v=2">
-  <script type="module" src="charts.js?v=2"></script>
+  <link rel="stylesheet" href="style.css?v=3">
+  <script type="module" src="charts.js?v=3"></script>
 </head>
 <body>
   <main>
@@ -79,6 +79,14 @@
               <span><i class="legend-dot"></i> Measured models</span>
               <span><i class="legend-line"></i> Current frontier</span>
               <span id="past-legend" hidden><i class="legend-line past"></i> Earlier frontier</span>
+            </div>
+            <div class="chart-tools" id="chart-tools">
+              <div class="segments" role="group" aria-label="Chart zoom">
+                <button id="zoom-out" type="button" aria-label="Zoom out" disabled>−</button>
+                <button id="zoom-in" type="button" aria-label="Zoom in">+</button>
+                <button id="zoom-reset" type="button" disabled>Reset</button>
+              </div>
+              <p>Pinch to zoom. Drag to pan.</p>
             </div>
             <div class="chart" id="chart"></div>
             <div id="chart-detail" class="chart-detail" aria-live="polite">

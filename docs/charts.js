@@ -1,3 +1,5 @@
+import { createChartViewport, enableChartGestures, enableChartKeys } from './chart-viewport.js';
+
 const svgNS = 'http://www.w3.org/2000/svg';
 const byId = id => document.getElementById(id);
 const theme = byId('theme');
@@ -102,7 +104,7 @@ function chart(metric, points, current, previous, week, previousWeek) {
   const config = metrics[metric];
   const combined = [...points, ...current, ...previous];
   byId('past-legend').hidden = !previous.length;
-  chartDetail.hidden = !combined.length;
+  byId('chart-tools').hidden = chartDetail.hidden = !combined.length;
   if (!combined.length) {
     chartHost.textContent = 'No matching measurements for this metric.';
     return;
@@ -116,70 +118,86 @@ function chart(metric, points, current, previous, week, previousWeek) {
   const right = width - 18;
   const top = 29;
   const bottom = height - 49;
+  const plotWidth = right - left;
+  const plotHeight = bottom - top;
   const scores = combined.map(point => point.quality);
   const min = Math.min(...scores);
   const max = Math.max(...scores);
   const step = Math.max(1, Math.ceil((max - min) / 20) * 5);
   const minQuality = Math.floor((min - 1) / step) * step;
   const maxQuality = Math.ceil((max + 1) / step) * step;
+  const qualityRange = maxQuality - minQuality;
   // log1p spreads the inexpensive models while keeping zero-cost models visible.
   const transform = metric === 'cost' ? value => Math.log1p(value / .0001) : value => value;
   const inverse = metric === 'cost' ? value => .0001 * Math.expm1(value) : value => value;
   const limit = Math.max(transform(Math.max(...combined.map(point => point[metric]))) * 1.04, .01);
-  const x = value => left + (right - left) * transform(value) / limit;
-  const y = value => bottom - (bottom - top) * (value - minQuality) / (maxQuality - minQuality);
+
   const plot = svg('svg', {
     viewBox: '0 0 ' + width + ' ' + height,
     role: 'img',
-    'aria-label': config.heading + '. Switch to List for exact model values.',
+    tabindex: '0',
+    'aria-label': config.heading + '. Press plus or minus to zoom, arrow keys to pan, or Home to reset. Switch to List for exact model values.',
   });
-  plot.append(svg('text', { x: left, y: 17 }, 'Epoch Capabilities Index'));
-  for (let quality = minQuality; quality <= maxQuality; quality += step) {
-    plot.append(svg('line', { x1: left, x2: right, y1: y(quality), y2: y(quality), class: 'grid' }));
-    plot.append(svg('text', { x: left - 7, y: y(quality) + 4, 'text-anchor': 'end' }, quality));
-  }
-  const intervals = compact ? 3 : 6;
-  for (let i = 0; i <= intervals; i += 1) {
-    const value = inverse(limit * i / intervals);
-    const anchor = i === intervals ? 'end' : 'middle';
-    plot.append(svg('text', { x: x(value), y: bottom + 20, 'text-anchor': anchor }, formatValue(metric, value)));
-  }
+  const clip = svg('clipPath', { id: 'plot-clip' });
+  clip.append(svg('rect', { x: left, y: top, width: plotWidth, height: plotHeight }));
+  const defs = svg('defs');
+  defs.append(clip);
+  const axes = svg('g');
+  const dataLayer = svg('g', { 'clip-path': 'url(#plot-clip)' });
+  plot.append(defs, svg('text', { x: left, y: 17 }, 'Epoch Capabilities Index'), axes, dataLayer);
   plot.append(svg('text', { x: (left + right) / 2, y: height - 3, 'text-anchor': 'middle' }, config.axis));
 
   const marks = [];
+  const lines = [];
   function draw(rows, className, snapshotWeek) {
+    const rowMarks = rows.map(point => ({
+      point, snapshotWeek,
+      x: plotWidth * transform(point[metric]) / limit,
+      y: plotHeight * (maxQuality - point.quality) / qualityRange,
+      dot: svg('circle', { r: className === 'ordinary' ? 3 : 5, class: className }),
+    }));
     if (className !== 'ordinary' && rows.length > 1) {
-      plot.append(svg('polyline', {
-        points: rows.map(point => x(point[metric]) + ',' + y(point.quality)).join(' '),
-        class: className,
-      }));
+      const line = svg('polyline', { class: className });
+      lines.push({ line, rowMarks });
+      dataLayer.append(line);
     }
-    for (const point of rows) {
-      const px = x(point[metric]);
-      const py = y(point.quality);
-      marks.push({ point, px, py, snapshotWeek });
-      plot.append(svg('circle', { cx: px, cy: py, r: className === 'ordinary' ? 3 : 5, class: className }));
-    }
+    marks.push(...rowMarks);
+    dataLayer.append(...rowMarks.map(mark => mark.dot));
   }
   draw(points, 'ordinary', week);
   draw(previous, 'previous', previousWeek);
   draw(current, 'current', week);
 
   const marker = svg('circle', { r: 8, class: 'point-focus', visibility: 'hidden' });
-  plot.append(marker);
+  dataLayer.append(marker);
   const target = svg('rect', {
-    x: left - 12, y: top - 8, width: right - left + 24, height: bottom - top + 20,
+    x: left - 12, y: top - 8, width: plotWidth + 24, height: plotHeight + 20,
     fill: 'transparent', class: 'plot-hit',
   });
   plot.append(target);
   chartHost.replaceChildren(plot);
 
+  const zoomIn = byId('zoom-in');
+  const zoomOut = byId('zoom-out');
+  const reset = byId('zoom-reset');
+  let frame = 0;
   let pinned;
+  const viewport = createChartViewport(plotWidth, plotHeight, () => {
+    plot.classList.toggle('is-zoomed', viewport.zoomed);
+    zoomIn.disabled = viewport.atMax;
+    zoomOut.disabled = reset.disabled = !viewport.zoomed;
+    if (!frame) frame = requestAnimationFrame(renderViewport);
+  });
+  const projectX = mark => left + viewport.x(mark.x);
+  const projectY = mark => top + viewport.y(mark.y);
+  const inPlot = (x, y) => x >= left && x <= right && y >= top && y <= bottom;
+
   function show(mark) {
-    marker.setAttribute('visibility', mark ? 'visible' : 'hidden');
-    if (mark) {
-      marker.setAttribute('cx', mark.px);
-      marker.setAttribute('cy', mark.py);
+    const visible = mark && inPlot(projectX(mark), projectY(mark));
+    marker.setAttribute('visibility', visible ? 'visible' : 'hidden');
+    if (visible) {
+      marker.setAttribute('cx', projectX(mark));
+      marker.setAttribute('cy', projectY(mark));
     }
     const label = mark?.point.name ?? 'Inspect a model';
     const details = mark
@@ -191,14 +209,52 @@ function chart(metric, points, current, previous, week, previousWeek) {
     if (text.textContent !== details) text.textContent = details;
   }
 
-  function nearest(event, radius) {
+  function renderViewport() {
+    frame = 0;
+    if (!plot.isConnected) return;
+    const qualityAt = position => maxQuality - viewport.dataY(position) / plotHeight * qualityRange;
+    const high = qualityAt(0);
+    const low = qualityAt(plotHeight);
+    const tickStep = viewport.zoomed ? Math.max(1, Math.ceil((high - low) / 5)) : step;
+    const ticks = [];
+    for (let quality = Math.ceil(low / tickStep) * tickStep; quality <= high; quality += tickStep) {
+      const y = top + viewport.y(plotHeight * (maxQuality - quality) / qualityRange);
+      ticks.push(svg('line', { x1: left, x2: right, y1: y, y2: y, class: 'grid' }));
+      ticks.push(svg('text', { x: left - 7, y: y + 4, 'text-anchor': 'end' }, quality));
+    }
+    const intervals = compact ? (viewport.zoomed ? 2 : 3) : 6;
+    for (let i = 0; i <= intervals; i += 1) {
+      const position = plotWidth * i / intervals;
+      const value = inverse(limit * viewport.dataX(position) / plotWidth);
+      const anchor = i === intervals ? 'end' : 'middle';
+      ticks.push(svg('text', { x: left + position, y: bottom + 20, 'text-anchor': anchor }, formatValue(metric, value)));
+    }
+    axes.replaceChildren(...ticks);
+    for (const mark of marks) {
+      mark.dot.setAttribute('cx', projectX(mark));
+      mark.dot.setAttribute('cy', projectY(mark));
+    }
+    for (const { line, rowMarks } of lines) {
+      line.setAttribute('points', rowMarks.map(mark => projectX(mark) + ',' + projectY(mark)).join(' '));
+    }
+    show(pinned);
+  }
+
+  function locate(event) {
     const matrix = plot.getScreenCTM();
     if (!matrix) return;
     const { x, y } = new DOMPoint(event.clientX, event.clientY).matrixTransform(matrix.inverse());
+    return { x: x - left, y: y - top };
+  }
+
+  function nearest(point, radius) {
     let closest;
     let limit = radius ** 2;
     for (const mark of marks) {
-      const distance = (x - mark.px) ** 2 + (y - mark.py) ** 2;
+      const x = projectX(mark);
+      const y = projectY(mark);
+      if (!inPlot(x, y)) continue;
+      const distance = (point.x + left - x) ** 2 + (point.y + top - y) ** 2;
       if (distance <= limit) {
         closest = mark;
         limit = distance;
@@ -207,16 +263,23 @@ function chart(metric, points, current, previous, week, previousWeek) {
     return closest;
   }
 
-  target.addEventListener('pointermove', event => {
-    if (event.pointerType === 'mouse') show(nearest(event, 14) || pinned);
+  enableChartGestures(target, {
+    viewport, locate,
+    select(point) {
+      const mark = nearest(point, 23);
+      pinned = pinned === mark ? undefined : mark;
+      show(pinned);
+    },
+    hover: point => show(nearest(point, 14) || pinned),
+    leave: () => show(pinned),
   });
-  target.addEventListener('pointerleave', () => show(pinned));
-  target.addEventListener('click', event => {
-    const mark = nearest(event, 23);
-    pinned = pinned === mark ? undefined : mark;
-    show(pinned);
-  });
-  show();
+  enableChartKeys(plot, viewport);
+  zoomIn.onclick = viewport.zoomIn;
+  zoomOut.onclick = viewport.zoomOut;
+  reset.onclick = viewport.reset;
+  zoomIn.disabled = false;
+  zoomOut.disabled = reset.disabled = true;
+  renderViewport();
 }
 
 async function load() {
